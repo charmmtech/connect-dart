@@ -1,3 +1,9 @@
+## 1.1.0
+
+- Require protobuf `>=6.0.0 <7.0.0` and regenerate code with protoc_plugin 25.
+- Rename the `_` type parameters of `ParsedMessage` and `EndStreamMessage`, which Dart 3.7 wildcards turned into non-binding names and broke switch exhaustiveness.
+- Regenerate the protoc plugin's descriptor code so `protoc-gen-connect-dart` runs with protobuf 6.
+
 ## 1.0.0
 
 - First stable release of Connect for Dart!

@@ -15,7 +15,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:protobuf/protobuf.dart';
+import 'package:protobuf/protobuf.dart' as $pb;
 
 import 'connect/stable_codec.dart';
 import 'exception.dart';
@@ -23,21 +23,21 @@ import "grpc/gen/status.pb.dart" as pb;
 import 'grpc/status.dart' as status;
 
 final ArgumentError _invalidTypeError = ArgumentError(
-  "Invalid message type, expected a $GeneratedMessage",
+  "Invalid message type, expected a ${$pb.GeneratedMessage}",
 );
 
 final class ProtoCodec implements StableCodec {
-  final ExtensionRegistry extensionRegistry;
+  final $pb.ExtensionRegistry extensionRegistry;
 
   const ProtoCodec({
-    this.extensionRegistry = ExtensionRegistry.EMPTY,
+    this.extensionRegistry = $pb.ExtensionRegistry.EMPTY,
   });
 
   @override
   String get name => "proto";
   @override
   Uint8List encode(Object message) {
-    if (message is! GeneratedMessage) {
+    if (message is! $pb.GeneratedMessage) {
       throw _invalidTypeError;
     }
     return message.writeToBuffer();
@@ -45,7 +45,7 @@ final class ProtoCodec implements StableCodec {
 
   @override
   void decode(Uint8List data, Object message) {
-    if (message is! GeneratedMessage) {
+    if (message is! $pb.GeneratedMessage) {
       throw _invalidTypeError;
     }
     message.mergeFromBuffer(data, extensionRegistry);
@@ -65,13 +65,13 @@ final class ProtoCodec implements StableCodec {
 }
 
 final class JsonCodec implements StableCodec {
-  final TypeRegistry typeRegistry;
+  final $pb.TypeRegistry typeRegistry;
   final bool permissiveEnums;
   final bool ignoreUnknownFields;
   final bool supportNamesWithUnderscores;
 
   const JsonCodec({
-    this.typeRegistry = const TypeRegistry.empty(),
+    this.typeRegistry = const $pb.TypeRegistry.empty(),
     this.permissiveEnums = false,
     this.ignoreUnknownFields = true,
     this.supportNamesWithUnderscores = false,
@@ -81,7 +81,7 @@ final class JsonCodec implements StableCodec {
   String get name => "json";
   @override
   Uint8List encode(Object message) {
-    if (message is! GeneratedMessage) {
+    if (message is! $pb.GeneratedMessage) {
       throw _invalidTypeError;
     }
     return Utf8Encoder().convert(
@@ -95,7 +95,7 @@ final class JsonCodec implements StableCodec {
 
   @override
   void decode(Uint8List data, Object message) {
-    if (message is! GeneratedMessage) {
+    if (message is! $pb.GeneratedMessage) {
       throw _invalidTypeError;
     }
     message.mergeFromProto3Json(
